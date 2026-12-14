@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Note.TV | Movies</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="hero">
+      <nav class="navbar">
+        <h2 class="logo">Note.TV</h2>
+        <div class="nav-links">
+          <a href="#" data-i18n="series">Series</a>
+          <a href="#" class="active" data-i18n="movies">Movies</a>
+        </div>
+        <div class="nav-actions">
+          <span class="search-icon">⌕</span>
+          <a href="#" data-i18n="filter">Filter</a>
+          <button
+            type="button"
+            id="themeBtn"
+            class="icon-btn"
+            aria-label="Day or night mode"
+          >
+            ☀
+          </button>
+          <button type="button" id="profileBtn" class="profile-btn">
+            <span class="avatar">N</span
+            ><span data-i18n="profile">Profile</span>
+          </button>
+        </div>
+      </nav>
+
+      <section class="featured-movie">
+        <div class="featured-poster">
+          <img src="./images/martain.jpg" alt="The Martian poster" />
+        </div>
+        <div class="movie-info">
+          <h1>The Martian</h1>
+          <p class="year">2015</p>
+          <p class="movie-meta">144 min | Action, Adventure, Comedy, Drama</p>
+          <div class="rating">
+            <span class="star">★</span><span>8,1</span
+            ><span class="imdb">IMDb</span>
+          </div>
+          <p class="description" data-i18n="about">
+            During a manned mission to Mars, astronaut Mark Watney is presumed
+            dead after a fierce storm and left behind by his crew. But Watney
+            has survived and is stranded alone on the hostile planet. With
+            meager supplies, he must use his ingenuity to survive and signal
+            Earth that he is alive.
+          </p>
+          <div class="movie-buttons">
+            <button class="trailer-btn" data-i18n="trailer">
+              View the trailer
+            </button>
+            <button class="watch-btn" data-i18n="watch">Watch the movie</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="premieres">
+        <h4 data-i18n="premieres">Premieres</h4>
+        <div class="premiere-list">
+          <div class="premiere-card">
+            <img src="./images/martain.jpg" alt="" /><span>The Martian</span>
+          </div>
+          <div class="premiere-card">
+            <img src="./images/alice.jpg" alt="" /><span
+              >Alice in<br />Wonderland</span
+            >
+          </div>
+          <div class="premiere-card">
+            <img src="./images/doctorx.jpg" alt="" /><span>Doctor-x</span>
+          </div>
+          <div class="premiere-card">
+            <img src="./images/alvin.jpg" alt="" /><span>Alvin</span>
+          </div>
+          <div class="premiere-card">
+            <img src="./images/drama.jpg" alt="" /><span>Drama</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <section class="categories">
+      <div class="category-links">
+        <a href="#" class="selected" data-i18n="popular">Popular</a>
+        <a href="#" data-i18n="fantasy">Fantasy</a>
+        <a href="#" data-i18n="action">Action</a>
+        <a href="#" data-i18n="adventure">Adventure</a>
+        <a href="#" data-i18n="comedy">Comedy</a>
+        <a href="#" data-i18n="crime">Crime</a>
+        <a href="#" data-i18n="animation">Animation</a>
+        <a href="#" data-i18n="family">Family</a>
+      </div>
+      <a href="#" class="filter"
+        ><span data-i18n="filter">Filter</span> <span>▼</span></a
+      >
+    </section>
+
+    <main class="movie-section">
+      <h3 data-i18n="recent">Recently added</h3>
+      <div class="movie-row">
+        <article class="movie-card">
+          <img src="./images/emily.jpg" alt="Emily in Paris" />
+          <h4>Emily in Paris</h4>
+          <p>2020</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/Barbie.jpg" alt="Barbie" />
+          <h4>Barbie</h4>
+          <p>2024</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/harry potter.jpg" alt="Harry Potter" />
+          <h4>Harry Potter</h4>
+          <p>2005</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/hope.jpg" alt="Hope" />
+          <h4>Hope</h4>
+          <p>2015</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/breaking bad.jpg" alt="Breaking Bad" />
+          <h4>Breaking Bad</h4>
+          <p>2016</p>
+        </article>
+      </div>
+      <div class="movie-grid">
+        <article class="movie-card">
+          <img src="./images/friends.jpg" alt="F.R.I.E.N.D.S" />
+          <h4>F.R.I.E.N.D.S</h4>
+          <p>1999</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/black.jpg" alt="Cabrine Pirates" />
+          <h4>Cabrine Pirates</h4>
+          <p>2005</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/avatar.jpg" alt="Avatar" />
+          <h4>Avatar</h4>
+          <p>2016</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/civilwar.jpg" alt="Captain America: Civil War" />
+          <h4>Captain America: Civil War</h4>
+          <p>2016</p>
+        </article>
+        <article class="movie-card">
+          <img
+            src="./images/neighbors.jpg"
+            alt="Neighbors 2: Sorority Rising"
+          />
+          <h4>Neighbors 2: Sorority Rising</h4>
+          <p>2016</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/nice-guys.jpg" alt="The Nice Guys" />
+          <h4>The Nice Guys</h4>
+          <p>2016</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/jungle-book.jpg" alt="The Jungle Book" />
+          <h4>The Jungle Book</h4>
+          <p>2016</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/moneymonster.jpg" alt="Money Monster" />
+          <h4>Money Monster</h4>
+          <p>2016</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/darness.jpg" alt="The Darkness" />
+          <h4>The Darkness</h4>
+          <p>2016</p>
+        </article>
+        <article class="movie-card">
+          <img src="./images/zootopia.jpg" alt="Zootopia" />
+          <h4>Zootopia</h4>
+          <p>2016</p>
+        </article>
+      </div>
+      <div class="pagination">
+        <a href="#" class="current">1</a><a href="#">2</a><a href="#">3</a
+        ><a href="#">4</a> <span>...</span><a href="#">322</a
+        ><a href="#" class="last-page" data-i18n="more">more</a>
+      </div>
+    </main>
+
+    <!-- PROFILE PANEL -->
+    <dialog id="profilePanel">
+      <div class="panel-head">
+        <h3 data-i18n="profile">Profile</h3>
+        <button type="button" id="closeBtn" class="icon-btn" aria-label="Close">
+          ✕
+        </button>
+      </div>
+      <label class="photo">
+        <span class="avatar big">N</span>
+        <span data-i18n="photo">Change photo</span>
+        <input type="file" id="photo" accept="image/*" hidden />
+      </label>
+      <label
+        ><span data-i18n="name">Name</span><input id="name" type="text"
+      /></label>
+      <label
+        ><span data-i18n="email">Email</span><input id="email" type="email"
+      /></label>
+      <label
+        ><span data-i18n="bio">About me</span
+        ><textarea id="bio" rows="2"></textarea>
+      </label>
+      <label
+        ><span data-i18n="language">Language</span>
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fa">فارسی</option>
+        </select>
+      </label>
+      <label
+        ><span data-i18n="appearance">Appearance</span>
+        <select id="mode">
+          <option value="dark" data-i18n="night">Night</option>
+          <option value="light" data-i18n="day">Day</option>
+        </select>
+      </label>
+      <label
+        ><span data-i18n="genre">Favorite genre</span>
+        <select id="genre">
+          <option value="action" data-i18n="action">Action</option>
+          <option value="fantasy" data-i18n="fantasy">Fantasy</option>
+          <option value="comedy" data-i18n="comedy">Comedy</option>
+          <option value="family" data-i18n="family">Family</option>
+          <option value="animation" data-i18n="animation">Animation</option>
+        </select>
+      </label>
+      <label
+        ><span data-i18n="subtitles">Subtitle language</span>
+        <select id="subs">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fa">فارسی</option>
+        </select>
+      </label>
+      <label class="check"
+        ><input type="checkbox" id="notify" /><span data-i18n="notify"
+          >Tell me about new movies</span
+        ></label
+      >
+      <h4 data-i18n="watchlist">My watchlist</h4>
+      <ul id="watchlist"></ul>
+      <button type="button" id="resetBtn" data-i18n="reset">
+        Reset profile
+      </button>
+    </dialog>
+    <script src="api.js"></script>
+  </body>
+</html>
