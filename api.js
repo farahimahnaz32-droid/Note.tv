@@ -258,5 +258,7 @@ function renderPremieres() {
   });
 }
 
-loadFeatured();
-loadMovies();
+// Show the page once the newest movie and the movie list are ready
+const showPage = () => document.body.classList.remove("loading");
+Promise.allSettled([loadFeatured(), loadMovies()]).then(showPage);
+setTimeout(showPage, 5000); // never stay hidden if TMDB is slow or blocked

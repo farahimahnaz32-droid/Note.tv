@@ -184,3 +184,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #ff4969; outline-offs
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Hide the placeholder Martian/posters until TMDB data is ready */
+.featured-movie, .premieres, .movie-row { transition: opacity .4s; }
+body.loading .featured-movie,
+body.loading .premieres,
+body.loading .movie-row { opacity: 0; visibility: hidden; }
