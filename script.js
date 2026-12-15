@@ -2,6 +2,7 @@
 const words = {
   series: ["Series", "Serien", "سریال‌ها"], movies: ["Movies", "Filme", "فیلم‌ها"],
   filter: ["Filter", "Filter", "فیلتر"], profile: ["Profile", "Profil", "پروفایل"],
+  search: ["Search movies...", "Filme suchen...", "جستجوی فیلم..."],
   trailer: ["View the trailer", "Trailer ansehen", "دیدن تریلر"],
   watch: ["Watch the movie", "Film ansehen", "تماشای فیلم"],
   about: [document.querySelector(".description").textContent,
@@ -47,6 +48,7 @@ function show() {
   document.documentElement.dataset.theme = user.mode;
   $("themeBtn").textContent = user.mode === "dark" ? "☀" : "☾";
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = words[el.dataset.i18n][i]));
+  $("searchInput").placeholder = words.search[i];
 
   fields.forEach((f) => {
     if (f === "notify") $(f).checked = user[f];
@@ -77,18 +79,21 @@ function update(changes) {
   show();
 }
 
-// Add a heart button to every poster
-document.querySelectorAll(".movie-card").forEach((card) => {
-  const btn = document.createElement("button");
-  btn.className = "save-btn";
-  btn.dataset.title = card.querySelector("h4").textContent;
-  btn.setAttribute("aria-label", "Watchlist: " + btn.dataset.title);
-  btn.onclick = () => {
-    const t = btn.dataset.title;
-    update({ list: user.list.includes(t) ? user.list.filter((x) => x !== t) : [...user.list, t] });
-  };
-  card.append(btn);
-});
+// Add a heart button to every poster that does not have one yet
+function addHearts() {
+  document.querySelectorAll(".movie-card").forEach((card) => {
+    if (card.querySelector(".save-btn")) return;
+    const btn = document.createElement("button");
+    btn.className = "save-btn";
+    btn.dataset.title = card.querySelector("h4").textContent;
+    btn.setAttribute("aria-label", "Watchlist: " + btn.dataset.title);
+    btn.onclick = () => {
+      const t = btn.dataset.title;
+      update({ list: user.list.includes(t) ? user.list.filter((x) => x !== t) : [...user.list, t] });
+    };
+    card.append(btn);
+  });
+}
 
 $("profileBtn").onclick = () => $("profilePanel").showModal();
 $("closeBtn").onclick = () => $("profilePanel").close();
@@ -112,7 +117,7 @@ $("photo").onchange = async (e) => {
 };
 
 // ===== GENRE TABS AND FILTERS =====
-// Edit this list to change which genres each movie belongs to
+// Used only for the old static posters (TMDB movies bring their own genres)
 const movieGenres = {
   "Emily in Paris": ["comedy"],
   "Barbie": ["comedy", "adventure", "fantasy"],
@@ -134,10 +139,12 @@ const movieGenres = {
 // Put all posters into one grid so filtering leaves no gaps
 const movieList = document.querySelector(".movie-row");
 const secondGrid = document.querySelector(".movie-grid");
-movieList.append(...secondGrid.children);
-secondGrid.remove();
+if (secondGrid) {
+  movieList.append(...secondGrid.children);
+  secondGrid.remove();
+}
 
-const cards = [...movieList.children];
+let cards = [];
 const titleOf = (card) => card.querySelector("h4").textContent;
 const yearOf = (card) => Number(card.querySelector("p").textContent);
 const tabs = [...document.querySelectorAll(".category-links a")];
@@ -146,15 +153,11 @@ let activeGenre = "popular"; // "popular" shows every movie
 // Build the filter bar under the genre tabs
 const filterBar = document.createElement("div");
 filterBar.hidden = true;
-const years = [...new Set(cards.map(yearOf))].sort((a, b) => b - a);
 const boxStyle = "padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)";
 filterBar.innerHTML = `
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 10%;background:var(--panel);font-size:12px">
     <label><span data-i18n="year"></span>
-      <select id="yearFilter" style="${boxStyle}">
-        <option value="all" data-i18n="allYears"></option>
-        ${years.map((y) => `<option>${y}</option>`).join("")}
-      </select>
+      <select id="yearFilter" style="${boxStyle}"></select>
     </label>
     <label><span data-i18n="sort"></span>
       <select id="sortFilter" style="${boxStyle}">
@@ -173,6 +176,24 @@ noResults.dataset.i18n = "none";
 noResults.hidden = true;
 movieList.after(noResults);
 
+// Fill the year list from the movies that are on the page now
+function buildYears() {
+  const select = $("yearFilter");
+  const keep = select.value || "all";
+  const years = [...new Set(cards.map(yearOf))].filter(Boolean).sort((a, b) => b - a);
+
+  const all = document.createElement("option");
+  all.value = "all";
+  all.dataset.i18n = "allYears";
+
+  select.replaceChildren(all, ...years.map((y) => {
+    const option = document.createElement("option");
+    option.textContent = y;
+    return option;
+  }));
+  select.value = years.includes(Number(keep)) ? keep : "all";
+}
+
 function applyFilters() {
   const year = $("yearFilter").value;
   const sort = $("sortFilter").value;
@@ -183,7 +204,9 @@ function applyFilters() {
   if (sort === "az") sorted.sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
 
   sorted.forEach((card) => {
-    const genres = movieGenres[titleOf(card)] || [];
+    const genres = card.dataset.genres
+      ? card.dataset.genres.split(",")
+      : movieGenres[titleOf(card)] || [];
     const genreOk = activeGenre === "popular" || genres.includes(activeGenre);
     const yearOk = year === "all" || yearOf(card) === Number(year);
     card.hidden = !(genreOk && yearOk);
@@ -226,4 +249,13 @@ $("clearFilters").addEventListener("click", () => {
 // Choosing a favorite genre in the profile also filters the movies
 $("genre").addEventListener("change", (e) => setGenre(e.target.value));
 
-show();
+// api.js calls this every time new movies (a new page or a search) are on the page
+window.refreshMovies = function () {
+  cards = [...movieList.children];
+  addHearts();
+  buildYears();
+  applyFilters();
+  show();
+};
+
+window.refreshMovies();

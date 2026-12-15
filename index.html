@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Note.TV | Movies</title>
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
   </head>
 
   <body>
@@ -13,11 +12,23 @@
       <nav class="navbar">
         <h2 class="logo">Note.TV</h2>
         <div class="nav-links">
-          <a href="#" data-i18n="series">Series</a>
-          <a href="#" class="active" data-i18n="movies">Movies</a>
+          <a href="#" data-type="tv" data-i18n="series">Series</a>
+          <a href="#" data-type="movie" class="active" data-i18n="movies"
+            >Movies</a
+          >
         </div>
         <div class="nav-actions">
-          <span class="search-icon">⌕</span>
+          <div class="search-wrap">
+            <button
+              type="button"
+              id="searchBtn"
+              class="search-icon"
+              aria-label="Search"
+            >
+              ⌕
+            </button>
+            <input type="search" id="searchInput" autocomplete="off" />
+          </div>
           <a href="#" data-i18n="filter">Filter</a>
           <button
             type="button"
@@ -131,66 +142,8 @@
           <p>2016</p>
         </article>
       </div>
-      <div class="movie-grid">
-        <article class="movie-card">
-          <img src="./images/friends.jpg" alt="F.R.I.E.N.D.S" />
-          <h4>F.R.I.E.N.D.S</h4>
-          <p>1999</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/black.jpg" alt="Cabrine Pirates" />
-          <h4>Cabrine Pirates</h4>
-          <p>2005</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/avatar.jpg" alt="Avatar" />
-          <h4>Avatar</h4>
-          <p>2016</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/civilwar.jpg" alt="Captain America: Civil War" />
-          <h4>Captain America: Civil War</h4>
-          <p>2016</p>
-        </article>
-        <article class="movie-card">
-          <img
-            src="./images/neighbors.jpg"
-            alt="Neighbors 2: Sorority Rising"
-          />
-          <h4>Neighbors 2: Sorority Rising</h4>
-          <p>2016</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/nice-guys.jpg" alt="The Nice Guys" />
-          <h4>The Nice Guys</h4>
-          <p>2016</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/jungle-book.jpg" alt="The Jungle Book" />
-          <h4>The Jungle Book</h4>
-          <p>2016</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/moneymonster.jpg" alt="Money Monster" />
-          <h4>Money Monster</h4>
-          <p>2016</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/darness.jpg" alt="The Darkness" />
-          <h4>The Darkness</h4>
-          <p>2016</p>
-        </article>
-        <article class="movie-card">
-          <img src="./images/zootopia.jpg" alt="Zootopia" />
-          <h4>Zootopia</h4>
-          <p>2016</p>
-        </article>
-      </div>
-      <div class="pagination">
-        <a href="#" class="current">1</a><a href="#">2</a><a href="#">3</a
-        ><a href="#">4</a> <span>...</span><a href="#">322</a
-        ><a href="#" class="last-page" data-i18n="more">more</a>
-      </div>
+      <div class="movie-grid"></div>
+      <div class="pagination"></div>
     </main>
 
     <!-- PROFILE PANEL -->
@@ -260,6 +213,8 @@
         Reset profile
       </button>
     </dialog>
+
+    <!-- api.js loads script.js itself after the TMDB movies are on the page -->
     <script src="api.js"></script>
   </body>
 </html>

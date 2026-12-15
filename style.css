@@ -9,7 +9,7 @@
   --surface: #1b1b1b;
   --panel: rgba(20,20,20,.72);
   --border: rgba(255,255,255,.1);
-  --overlay: linear-gradient(rgba(0,0,0,.45), rgba(17,17,17,.86) 75%);
+  --overlay: linear-gradient(rgba(0,0,0,.3), rgba(17,17,17,.8) 75%);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -19,7 +19,7 @@
   --surface: #ffffff;
   --panel: rgba(255,255,255,.72);
   --border: rgba(0,0,0,.14);
-  --overlay: linear-gradient(rgba(255,255,255,.72), rgba(246,246,248,.92) 75%);
+  --overlay: linear-gradient(rgba(255,255,255,.6), rgba(246,246,248,.9) 75%);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,14 +29,18 @@ a { text-decoration: none; color: inherit; }
 button { font: inherit; }
 img { max-width: 100%; display: block; }
 
-/* Full-page picture behind all content */
+/* Full-page picture behind all content (changes with the featured movie) */
 body::before {
   content: "";
   position: fixed;
   inset: -16px;
   z-index: -1;
-  background: var(--overlay), url("images/martian-background.jpg") center / cover no-repeat;
-  filter: blur(6px);
+  background-color: #1a0f12;
+  background-image: var(--overlay), var(--bg-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
 }
 
 /* Header and navigation */
@@ -55,6 +59,37 @@ body::before {
 .avatar { width: 26px; height: 26px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--primary) center / cover; color: #fff; font-weight: 700; }
 .avatar.big { width: 84px; height: 84px; font-size: 32px; }
 
+/* Search */
+.search-wrap { display: flex; align-items: center; gap: 8px; }
+.search-wrap .search-icon {
+  background: none;
+  border: 0;
+  color: var(--text);
+  line-height: 1;
+  font-size: 22px;
+  cursor: pointer;
+}
+#searchInput {
+  width: 0;
+  padding: 0;
+  opacity: 0;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--panel);
+  border-radius: 50px;
+  transition: width .3s, opacity .3s, padding .3s;
+}
+#searchInput::placeholder { color: var(--text-muted); }
+.search-wrap.open #searchInput {
+  width: 180px;
+  padding: 7px 14px;
+  opacity: 1;
+  border: 1px solid var(--border);
+}
+.search-wrap.open #searchInput:focus { outline: none; border-color: var(--primary); }
+
 /* Featured movie */
 .featured-movie { display: flex; align-items: center; gap: 28px; padding-top: 25px; }
 .featured-poster { width: 175px; height: 255px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,.55); transition: transform .4s; }
@@ -71,6 +106,7 @@ body::before {
 .movie-buttons { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 18px; }
 .movie-buttons button { min-width: 150px; padding: 11px 30px; border: 0; border-radius: 50px; color: #fff; font-size: 11px; font-weight: 600; cursor: pointer; transition: transform .3s; }
 .movie-buttons button:hover { transform: translateY(-3px); }
+.movie-buttons button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .trailer-btn { background: #222; }
 .watch-btn { background: var(--primary); }
 
@@ -97,6 +133,7 @@ body::before {
 .movie-section > h3 { font-size: 17px; margin-bottom: 23px; }
 .movie-row, .movie-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 25px 20px; }
 .movie-grid { margin-top: 60px; }
+.movie-grid:empty { display: none; }
 .movie-card { position: relative; min-width: 0; }
 .movie-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background: var(--surface); transition: transform .4s; }
 .movie-card:hover img { transform: translateY(-8px); }
@@ -142,6 +179,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #ff4969; outline-offs
   .profile-btn [data-i18n], .description { display: none; }
   .featured-poster { width: 105px; height: 160px; }
   .movie-row, .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 14px; }
+  .search-wrap.open #searchInput { width: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
