@@ -1,6 +1,7 @@
 const API_KEY = "84bda4561bab8cd15e21313fb2a0bf16";
 const BASE_URL = "https://api.themoviedb.org/3";
 const IMG_URL = "https://image.tmdb.org/t/p/w500";
+const IMG_BIG = "https://image.tmdb.org/t/p/original";
 const MAX_PAGES = 500; // TMDB does not serve pages above 500
 
 // TMDB genre id -> the genre names used by your tabs (movies and series)
@@ -15,47 +16,101 @@ let currentPage = 1;
 let currentQuery = "";
 let totalPages = 1;
 let scriptLoaded = false;
+let requestId = 0; // ignores old responses that arrive late
 
-// Popular movies/series, or search results when a query is given
-async function getMovies(page = 1, query = "") {
+const escapeHtml = (text) =>
+  String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* =====================================================
+   1. FETCHING: only talks to the API
+   ===================================================== */
+async function fetchMovies(page = 1, query = "") {
   const url = query
     ? `${BASE_URL}/search/${mediaType}?api_key=${API_KEY}&query=${encodeURIComponent(query)}&page=${page}`
     : `${BASE_URL}/${mediaType}/popular?api_key=${API_KEY}&page=${page}`;
+
   const res = await fetch(url);
   if (!res.ok) throw new Error("Request failed: " + res.status);
   return res.json(); // { results, total_pages, ... }
 }
 
-const escapeHtml = (text) =>
-  String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* =====================================================
+   2. CLEANING: API object -> our movie object
+   Same structure for popular AND search:
+   { id, title, year, poster, genres }
+   ===================================================== */
+function cleanMovies(results) {
+  return (results || [])
+    .filter((m) => m.poster_path)
+    .map((m) => ({
+      id: m.id,
+      title: m.title || m.name || "",
+      year: (m.release_date || m.first_air_date || "").slice(0, 4),
+      poster: IMG_URL + m.poster_path,
+      genres: (m.genre_ids || []).map((id) => GENRES[id]).filter(Boolean).join(",")
+    }));
+}
+
+/* =====================================================
+   3. HTML: only builds and returns the cards HTML
+   ===================================================== */
+function displayCards(movies) {
+  return movies
+    .map(
+      (movie) => `
+        <article class="movie-card" data-genres="${movie.genres}">
+          <img src="${movie.poster}" alt="${escapeHtml(movie.title)}">
+          <h4>${escapeHtml(movie.title)}</h4>
+          <p>${movie.year}</p>
+        </article>`
+    )
+    .join("");
+}
+
+/* =====================================================
+   4. PUTTING IT TOGETHER
+   ===================================================== */
+function getMessageBox(row) {
+  let box = document.getElementById("message");
+  if (!box) {
+    box = document.createElement("p");
+    box.id = "message";
+    box.style.cssText = "text-align:center;margin-top:20px;color:var(--text-muted)";
+    row.after(box);
+  }
+  return box;
+}
 
 async function loadMovies() {
   const row = document.querySelector(".movie-row");
+  const message = getMessageBox(row);
+  const myRequest = ++requestId;
+  message.textContent = "";
+
   try {
-    const data = await getMovies(currentPage, currentQuery);
+    const data = await fetchMovies(currentPage, currentQuery);
+    if (myRequest !== requestId) return; // a newer request already started
+
     totalPages = Math.min(data.total_pages || 1, MAX_PAGES);
+    const movies = cleanMovies(data.results);
 
     // Remove the old static posters
     document.querySelector(".movie-grid")?.replaceChildren();
 
-    row.innerHTML = data.results
-      .filter((m) => m.poster_path)
-      .map((m) => {
-        const title = m.title || m.name || "";
-        const date = m.release_date || m.first_air_date || "";
-        const genres = (m.genre_ids || []).map((id) => GENRES[id]).filter(Boolean).join(",");
-        return `
-          <article class="movie-card" data-genres="${genres}">
-            <img src="${IMG_URL + m.poster_path}" alt="${escapeHtml(title)}">
-            <h4>${escapeHtml(title)}</h4>
-            <p>${date.slice(0, 4)}</p>
-          </article>`;
-      })
-      .join("");
+    row.innerHTML = displayCards(movies);
 
+    if (movies.length === 0) {
+      message.textContent = currentQuery
+        ? `No results found for "${currentQuery}".`
+        : "No movies to show.";
+    }
     renderPagination();
   } catch (err) {
-    console.error("TMDB failed, keeping the old posters:", err);
+    if (myRequest !== requestId) return;
+    console.error("TMDB request failed:", err);
+    row.innerHTML = "";
+    document.querySelector(".pagination").replaceChildren();
+    message.textContent = "Could not load movies. Please check your connection and try again.";
   }
 
   if (!scriptLoaded) {
@@ -158,6 +213,7 @@ if (searchWrap && searchBtn && searchInput) {
       runSearch();
     }
     if (e.key === "Escape") {
+      clearTimeout(searchTimer);
       searchInput.value = "";
       searchWrap.classList.remove("open");
       runSearch();
@@ -168,7 +224,6 @@ if (searchWrap && searchBtn && searchInput) {
 }
 
 // ===== FEATURED: THE NEWEST MOVIE (top of the page) =====
-const IMG_BIG = "https://image.tmdb.org/t/p/original";
 let newest = [];
 
 async function loadFeatured() {
@@ -196,7 +251,7 @@ async function showFeatured(id) {
   if (!res.ok) throw new Error("Request failed: " + res.status);
   const m = await res.json();
 
-  // Background picture of this movie (set first so nothing else can block it)
+  // Background picture of this movie
   if (m.backdrop_path) {
     document.documentElement.style.setProperty("--bg-image", `url("${IMG_BIG + m.backdrop_path}")`);
   }
@@ -228,10 +283,9 @@ async function showFeatured(id) {
     ? () => window.open(`https://www.youtube.com/watch?v=${trailer.key}`, "_blank", "noopener")
     : null;
 
-  // Watch button opens the movie page on TMDB (replace with your own player later)
+  // Watch button opens the movie page on TMDB
   document.querySelector(".watch-btn").onclick = () =>
     window.open(`https://www.themoviedb.org/movie/${m.id}`, "_blank", "noopener");
-
 }
 
 // The Premieres row shows the next newest movies; click one to feature it
