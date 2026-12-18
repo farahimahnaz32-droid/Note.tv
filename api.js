@@ -6,9 +6,15 @@ const MAX_PAGES = 500; // TMDB does not serve pages above 500
 
 // TMDB genre id -> the genre names used by your tabs (movies and series)
 const GENRES = {
-  28: "action", 12: "adventure", 16: "animation", 35: "comedy",
-  80: "crime", 10751: "family", 14: "fantasy",
-  10759: "action,adventure", 10765: "fantasy"
+  28: "action",
+  12: "adventure",
+  16: "animation",
+  35: "comedy",
+  80: "crime",
+  10751: "family",
+  14: "fantasy",
+  10759: "action,adventure",
+  10765: "fantasy",
 };
 
 let mediaType = "movie"; // "movie" or "tv"
@@ -16,14 +22,18 @@ let currentPage = 1;
 let currentQuery = "";
 let totalPages = 1;
 let scriptLoaded = false;
-let requestId = 0; // ignores old responses that arrive late
+let requestId = 0; // ignoring esponses that arrive late
 
 const escapeHtml = (text) =>
-  String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  String(text).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
 
-/* =====================================================
-   1. FETCHING: only talks to the API
-   ===================================================== */
+/*1. FETCHING: only talks to the API*/
 async function fetchMovies(page = 1, query = "") {
   const url = query
     ? `${BASE_URL}/search/${mediaType}?api_key=${API_KEY}&query=${encodeURIComponent(query)}&page=${page}`
@@ -34,11 +44,9 @@ async function fetchMovies(page = 1, query = "") {
   return res.json(); // { results, total_pages, ... }
 }
 
-/* =====================================================
-   2. CLEANING: API object -> our movie object
+/*2. CLEANING: API object -> our movie object
    Same structure for popular AND search:
-   { id, title, year, poster, genres }
-   ===================================================== */
+   { id, title, year, poster, genres } */
 function cleanMovies(results) {
   return (results || [])
     .filter((m) => m.poster_path)
@@ -47,13 +55,14 @@ function cleanMovies(results) {
       title: m.title || m.name || "",
       year: (m.release_date || m.first_air_date || "").slice(0, 4),
       poster: IMG_URL + m.poster_path,
-      genres: (m.genre_ids || []).map((id) => GENRES[id]).filter(Boolean).join(",")
+      genres: (m.genre_ids || [])
+        .map((id) => GENRES[id])
+        .filter(Boolean)
+        .join(","),
     }));
 }
 
-/* =====================================================
-   3. HTML: only builds and returns the cards HTML
-   ===================================================== */
+/* 3. HTML: only builds and returns the cards HTML*/
 function displayCards(movies) {
   return movies
     .map(
@@ -62,20 +71,18 @@ function displayCards(movies) {
           <img src="${movie.poster}" alt="${escapeHtml(movie.title)}">
           <h4>${escapeHtml(movie.title)}</h4>
           <p>${movie.year}</p>
-        </article>`
+        </article>`,
     )
     .join("");
 }
 
-/* =====================================================
-   4. PUTTING IT TOGETHER
-   ===================================================== */
 function getMessageBox(row) {
   let box = document.getElementById("message");
   if (!box) {
     box = document.createElement("p");
     box.id = "message";
-    box.style.cssText = "text-align:center;margin-top:20px;color:var(--text-muted)";
+    box.style.cssText =
+      "text-align:center;margin-top:20px;color:var(--text-muted)";
     row.after(box);
   }
   return box;
@@ -110,7 +117,8 @@ async function loadMovies() {
     console.error("TMDB request failed:", err);
     row.innerHTML = "";
     document.querySelector(".pagination").replaceChildren();
-    message.textContent = "Could not load movies. Please check your connection and try again.";
+    message.textContent =
+      "Could not load movies. Please check your connection and try again.";
   }
 
   if (!scriptLoaded) {
@@ -132,7 +140,9 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
     if (!type || type === mediaType) return;
     mediaType = type;
     currentPage = 1;
-    document.querySelectorAll(".nav-links a").forEach((a) => a.classList.toggle("active", a === link));
+    document
+      .querySelectorAll(".nav-links a")
+      .forEach((a) => a.classList.toggle("active", a === link));
     loadMovies();
   });
 });
@@ -169,15 +179,17 @@ function renderPagination() {
 
   if (currentPage > 1) add("‹", currentPage - 1);
   let previous = 0;
-  [...pages].sort((a, b) => a - b).forEach((p) => {
-    if (p - previous > 1) {
-      const dots = document.createElement("span");
-      dots.textContent = "...";
-      nav.append(dots);
-    }
-    add(p, p, p === currentPage ? "current" : "");
-    previous = p;
-  });
+  [...pages]
+    .sort((a, b) => a - b)
+    .forEach((p) => {
+      if (p - previous > 1) {
+        const dots = document.createElement("span");
+        dots.textContent = "...";
+        nav.append(dots);
+      }
+      add(p, p, p === currentPage ? "current" : "");
+      previous = p;
+    });
   if (currentPage < totalPages) add("›", currentPage + 1);
 }
 
@@ -220,7 +232,9 @@ if (searchWrap && searchBtn && searchInput) {
     }
   });
 } else {
-  console.error("Search box missing in index.html (.search-wrap, #searchBtn, #searchInput)");
+  console.error(
+    "Search box missing in index.html (.search-wrap, #searchBtn, #searchInput)",
+  );
 }
 
 // ===== FEATURED: THE NEWEST MOVIE (top of the page) =====
@@ -228,14 +242,23 @@ let newest = [];
 
 async function loadFeatured() {
   try {
-    const res = await fetch(`${BASE_URL}/movie/now_playing?api_key=${API_KEY}&page=1`);
+    const res = await fetch(
+      `${BASE_URL}/movie/now_playing?api_key=${API_KEY}&page=1`,
+    );
     if (!res.ok) throw new Error("Request failed: " + res.status);
     const data = await res.json();
     const today = new Date().toISOString().slice(0, 10);
 
     // Already released, with poster, backdrop and story, newest first
     newest = data.results
-      .filter((m) => m.poster_path && m.backdrop_path && m.overview && m.release_date && m.release_date <= today)
+      .filter(
+        (m) =>
+          m.poster_path &&
+          m.backdrop_path &&
+          m.overview &&
+          m.release_date &&
+          m.release_date <= today,
+      )
       .sort((a, b) => b.release_date.localeCompare(a.release_date));
 
     if (!newest.length) return;
@@ -247,13 +270,18 @@ async function loadFeatured() {
 }
 
 async function showFeatured(id) {
-  const res = await fetch(`${BASE_URL}/movie/${id}?api_key=${API_KEY}&append_to_response=videos`);
+  const res = await fetch(
+    `${BASE_URL}/movie/${id}?api_key=${API_KEY}&append_to_response=videos`,
+  );
   if (!res.ok) throw new Error("Request failed: " + res.status);
   const m = await res.json();
 
   // Background picture of this movie
   if (m.backdrop_path) {
-    document.documentElement.style.setProperty("--bg-image", `url("${IMG_BIG + m.backdrop_path}")`);
+    document.documentElement.style.setProperty(
+      "--bg-image",
+      `url("${IMG_BIG + m.backdrop_path}")`,
+    );
   }
 
   const img = document.querySelector(".featured-poster img");
@@ -261,13 +289,21 @@ async function showFeatured(id) {
   img.alt = m.title + " poster";
 
   document.querySelector(".movie-info h1").textContent = m.title;
-  document.querySelector(".movie-info .year").textContent = (m.release_date || "").slice(0, 4);
+  document.querySelector(".movie-info .year").textContent = (
+    m.release_date || ""
+  ).slice(0, 4);
 
   const genres = (m.genres || []).map((g) => g.name).join(", ");
-  document.querySelector(".movie-meta").textContent =
-    [m.runtime ? m.runtime + " min" : "", genres].filter(Boolean).join(" | ");
+  document.querySelector(".movie-meta").textContent = [
+    m.runtime ? m.runtime + " min" : "",
+    genres,
+  ]
+    .filter(Boolean)
+    .join(" | ");
 
-  document.querySelector(".rating span:nth-child(2)").textContent = (m.vote_average || 0).toFixed(1);
+  document.querySelector(".rating span:nth-child(2)").textContent = (
+    m.vote_average || 0
+  ).toFixed(1);
   document.querySelector(".rating .imdb").textContent = "TMDB";
 
   // Stop the translation code from putting the old Martian text back
@@ -276,16 +312,27 @@ async function showFeatured(id) {
   description.textContent = m.overview;
 
   // Trailer button opens the YouTube trailer
-  const trailer = (m.videos?.results || []).find((v) => v.site === "YouTube" && v.type === "Trailer");
+  const trailer = (m.videos?.results || []).find(
+    (v) => v.site === "YouTube" && v.type === "Trailer",
+  );
   const trailerBtn = document.querySelector(".trailer-btn");
   trailerBtn.disabled = !trailer;
   trailerBtn.onclick = trailer
-    ? () => window.open(`https://www.youtube.com/watch?v=${trailer.key}`, "_blank", "noopener")
+    ? () =>
+        window.open(
+          `https://www.youtube.com/watch?v=${trailer.key}`,
+          "_blank",
+          "noopener",
+        )
     : null;
 
   // Watch button opens the movie page on TMDB
   document.querySelector(".watch-btn").onclick = () =>
-    window.open(`https://www.themoviedb.org/movie/${m.id}`, "_blank", "noopener");
+    window.open(
+      `https://www.themoviedb.org/movie/${m.id}`,
+      "_blank",
+      "noopener",
+    );
 }
 
 // The Premieres row shows the next newest movies; click one to feature it

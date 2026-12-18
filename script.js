@@ -1,44 +1,98 @@
 // Each entry: [English, German, Farsi]
 const words = {
-  series: ["Series", "Serien", "سریال‌ها"], movies: ["Movies", "Filme", "فیلم‌ها"],
-  filter: ["Filter", "Filter", "فیلتر"], profile: ["Profile", "Profil", "پروفایل"],
+  series: ["Series", "Serien", "سریال‌ها"],
+  movies: ["Movies", "Filme", "فیلم‌ها"],
+  filter: ["Filter", "Filter", "فیلتر"],
+  profile: ["Profile", "Profil", "پروفایل"],
   search: ["Search movies...", "Filme suchen...", "جستجوی فیلم..."],
   trailer: ["View the trailer", "Trailer ansehen", "دیدن تریلر"],
   watch: ["Watch the movie", "Film ansehen", "تماشای فیلم"],
-  about: [document.querySelector(".description").textContent,
+  about: [
+    document.querySelector(".description").textContent,
     "Bei einer Marsmission wird der Astronaut Mark Watney nach einem heftigen Sturm für tot gehalten und zurückgelassen. Doch er hat überlebt und muss nun mit knappen Vorräten einen Weg finden, der Erde ein Signal zu senden.",
-    "در یک مأموریت به مریخ، فضانورد مارک واتنی پس از طوفانی شدید مرده فرض می‌شود و جا می‌ماند. اما او زنده است و باید با آذوقه‌ای اندک راهی برای خبر دادن به زمین پیدا کند."],
-  premieres: ["Premieres", "Premieren", "تازه‌ها"], recent: ["Recently added", "Neu hinzugefügt", "تازه اضافه‌شده"],
-  popular: ["Popular", "Beliebt", "محبوب"], fantasy: ["Fantasy", "Fantasy", "فانتزی"],
-  action: ["Action", "Action", "اکشن"], adventure: ["Adventure", "Abenteuer", "ماجراجویی"],
-  comedy: ["Comedy", "Komödie", "کمدی"], crime: ["Crime", "Krimi", "جنایی"],
-  animation: ["Animation", "Animation", "انیمیشن"], family: ["Family", "Familie", "خانوادگی"],
-  more: ["more", "mehr", "بیشتر"], photo: ["Change photo", "Foto ändern", "تغییر عکس"],
-  name: ["Name", "Name", "نام"], email: ["Email", "E-Mail", "ایمیل"], bio: ["About me", "Über mich", "درباره من"],
-  language: ["Language", "Sprache", "زبان"], appearance: ["Appearance", "Darstellung", "ظاهر"],
-  night: ["Night", "Nacht", "شب"], day: ["Day", "Tag", "روز"],
+    "در یک مأموریت به مریخ، فضانورد مارک واتنی پس از طوفانی شدید مرده فرض می‌شود و جا می‌ماند. اما او زنده است و باید با آذوقه‌ای اندک راهی برای خبر دادن به زمین پیدا کند.",
+  ],
+  premieres: ["Premieres", "Premieren", "تازه‌ها"],
+  recent: ["Recently added", "Neu hinzugefügt", "تازه اضافه‌شده"],
+  popular: ["Popular", "Beliebt", "محبوب"],
+  fantasy: ["Fantasy", "Fantasy", "فانتزی"],
+  action: ["Action", "Action", "اکشن"],
+  adventure: ["Adventure", "Abenteuer", "ماجراجویی"],
+  comedy: ["Comedy", "Komödie", "کمدی"],
+  crime: ["Crime", "Krimi", "جنایی"],
+  animation: ["Animation", "Animation", "انیمیشن"],
+  family: ["Family", "Familie", "خانوادگی"],
+  more: ["more", "mehr", "بیشتر"],
+  photo: ["Change photo", "Foto ändern", "تغییر عکس"],
+  name: ["Name", "Name", "نام"],
+  email: ["Email", "E-Mail", "ایمیل"],
+  bio: ["About me", "Über mich", "درباره من"],
+  language: ["Language", "Sprache", "زبان"],
+  appearance: ["Appearance", "Darstellung", "ظاهر"],
+  night: ["Night", "Nacht", "شب"],
+  day: ["Day", "Tag", "روز"],
   genre: ["Favorite genre", "Lieblingsgenre", "ژانر مورد علاقه"],
   subtitles: ["Subtitle language", "Untertitelsprache", "زبان زیرنویس"],
-  notify: ["Tell me about new movies", "Über neue Filme informieren", "خبرم کن از فیلم‌های جدید"],
+  notify: [
+    "Tell me about new movies",
+    "Über neue Filme informieren",
+    "خبرم کن از فیلم‌های جدید",
+  ],
   watchlist: ["My watchlist", "Meine Merkliste", "لیست تماشای من"],
-  empty: ["Tap ♡ on a poster to add a movie.", "Tippe auf ♡, um einen Film hinzuzufügen.", "برای افزودن فیلم روی ♡ بزن."],
+  empty: [
+    "Tap ♡ on a poster to add a movie.",
+    "Tippe auf ♡, um einen Film hinzuzufügen.",
+    "برای افزودن فیلم روی ♡ بزن.",
+  ],
   reset: ["Reset profile", "Profil zurücksetzen", "پاک کردن پروفایل"],
-  allYears: ["All years", "Alle Jahre", "همه سال‌ها"], year: ["Year", "Jahr", "سال"],
-  sort: ["Sort by", "Sortieren", "مرتب‌سازی"], original: ["Default", "Standard", "پیش‌فرض"],
-  newest: ["Newest", "Neueste", "جدیدترین"], oldest: ["Oldest", "Älteste", "قدیمی‌ترین"],
-  az: ["A to Z", "A bis Z", "الفبایی"], clear: ["Clear filters", "Filter löschen", "حذف فیلترها"],
-  none: ["No movies match these filters.", "Keine Filme gefunden.", "فیلمی با این فیلترها پیدا نشد."]
+  allYears: ["All years", "Alle Jahre", "همه سال‌ها"],
+  year: ["Year", "Jahr", "سال"],
+  sort: ["Sort by", "Sortieren", "مرتب‌سازی"],
+  original: ["Default", "Standard", "پیش‌فرض"],
+  newest: ["Newest", "Neueste", "جدیدترین"],
+  oldest: ["Oldest", "Älteste", "قدیمی‌ترین"],
+  az: ["A to Z", "A bis Z", "الفبایی"],
+  clear: ["Clear filters", "Filter löschen", "حذف فیلترها"],
+  none: [
+    "No movies match these filters.",
+    "Keine Filme gefunden.",
+    "فیلمی با این فیلترها پیدا نشد.",
+  ],
 };
 
 const $ = (id) => document.getElementById(id);
-const fields = ["name", "email", "bio", "lang", "mode", "genre", "subs", "notify"];
-const defaults = { name: "", email: "", bio: "", lang: "en", mode: "dark", genre: "action", subs: "en", notify: false, photo: "", list: [] };
+const fields = [
+  "name",
+  "email",
+  "bio",
+  "lang",
+  "mode",
+  "genre",
+  "subs",
+  "notify",
+];
+const defaults = {
+  name: "",
+  email: "",
+  bio: "",
+  lang: "en",
+  mode: "dark",
+  genre: "action",
+  subs: "en",
+  notify: false,
+  photo: "",
+  list: [],
+};
 
 let user = { ...defaults };
-try { user = { ...user, ...JSON.parse(localStorage.getItem("noteUser")) }; } catch {}
+try {
+  user = { ...user, ...JSON.parse(localStorage.getItem("noteUser")) };
+} catch {}
 
 function save() {
-  try { localStorage.setItem("noteUser", JSON.stringify(user)); } catch {}
+  try {
+    localStorage.setItem("noteUser", JSON.stringify(user));
+  } catch {}
 }
 
 function show() {
@@ -47,7 +101,9 @@ function show() {
   document.documentElement.dir = user.lang === "fa" ? "rtl" : "ltr";
   document.documentElement.dataset.theme = user.mode;
   $("themeBtn").textContent = user.mode === "dark" ? "☀" : "☾";
-  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = words[el.dataset.i18n][i]));
+  document
+    .querySelectorAll("[data-i18n]")
+    .forEach((el) => (el.textContent = words[el.dataset.i18n][i]));
   $("searchInput").placeholder = words.search[i];
 
   fields.forEach((f) => {
@@ -66,11 +122,13 @@ function show() {
     b.setAttribute("aria-pressed", saved);
   });
 
-  $("watchlist").replaceChildren(...(user.list.length ? user.list : [words.empty[i]]).map((text) => {
-    const li = document.createElement("li");
-    li.textContent = text;
-    return li;
-  }));
+  $("watchlist").replaceChildren(
+    ...(user.list.length ? user.list : [words.empty[i]]).map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }),
+  );
 }
 
 function update(changes) {
@@ -89,7 +147,11 @@ function addHearts() {
     btn.setAttribute("aria-label", "Watchlist: " + btn.dataset.title);
     btn.onclick = () => {
       const t = btn.dataset.title;
-      update({ list: user.list.includes(t) ? user.list.filter((x) => x !== t) : [...user.list, t] });
+      update({
+        list: user.list.includes(t)
+          ? user.list.filter((x) => x !== t)
+          : [...user.list, t],
+      });
     };
     card.append(btn);
   });
@@ -97,11 +159,15 @@ function addHearts() {
 
 $("profileBtn").onclick = () => $("profilePanel").showModal();
 $("closeBtn").onclick = () => $("profilePanel").close();
-$("themeBtn").onclick = () => update({ mode: user.mode === "dark" ? "light" : "dark" });
-$("resetBtn").onclick = () => { if (confirm("Reset profile?")) update({ ...defaults }); };
+$("themeBtn").onclick = () =>
+  update({ mode: user.mode === "dark" ? "light" : "dark" });
+$("resetBtn").onclick = () => {
+  if (confirm("Reset profile?")) update({ ...defaults });
+};
 
 fields.forEach((f) => {
-  $(f).onchange = (e) => update({ [f]: f === "notify" ? e.target.checked : e.target.value });
+  $(f).onchange = (e) =>
+    update({ [f]: f === "notify" ? e.target.checked : e.target.value });
 });
 
 // Shrink the chosen photo so it fits in browser storage
@@ -112,28 +178,40 @@ $("photo").onchange = async (e) => {
   const size = Math.min(img.width, img.height);
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 160;
-  canvas.getContext("2d").drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 160, 160);
+  canvas
+    .getContext("2d")
+    .drawImage(
+      img,
+      (img.width - size) / 2,
+      (img.height - size) / 2,
+      size,
+      size,
+      0,
+      0,
+      160,
+      160,
+    );
   update({ photo: canvas.toDataURL("image/jpeg", 0.85) });
 };
 
-// ===== GENRE TABS AND FILTERS =====
+// Gnre tan and filters
 // Used only for the old static posters (TMDB movies bring their own genres)
 const movieGenres = {
   "Emily in Paris": ["comedy"],
-  "Barbie": ["comedy", "adventure", "fantasy"],
+  Barbie: ["comedy", "adventure", "fantasy"],
   "Harry Potter": ["fantasy", "adventure", "family"],
-  "Hope": ["family"],
+  Hope: ["family"],
   "Breaking Bad": ["crime"],
   "F.R.I.E.N.D.S": ["comedy"],
   "Cabrine Pirates": ["action", "adventure"],
-  "Avatar": ["action", "adventure", "fantasy"],
+  Avatar: ["action", "adventure", "fantasy"],
   "Captain America: Civil War": ["action", "adventure"],
   "Neighbors 2: Sorority Rising": ["comedy"],
   "The Nice Guys": ["action", "comedy", "crime"],
   "The Jungle Book": ["adventure", "family", "fantasy"],
   "Money Monster": ["crime"],
   "The Darkness": [],
-  "Zootopia": ["animation", "family", "comedy", "adventure", "crime"]
+  Zootopia: ["animation", "family", "comedy", "adventure", "crime"],
 };
 
 // Put all posters into one grid so filtering leaves no gaps
@@ -153,7 +231,8 @@ let activeGenre = "popular"; // "popular" shows every movie
 // Build the filter bar under the genre tabs
 const filterBar = document.createElement("div");
 filterBar.hidden = true;
-const boxStyle = "padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)";
+const boxStyle =
+  "padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)";
 filterBar.innerHTML = `
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 10%;background:var(--panel);font-size:12px">
     <label><span data-i18n="year"></span>
@@ -180,17 +259,22 @@ movieList.after(noResults);
 function buildYears() {
   const select = $("yearFilter");
   const keep = select.value || "all";
-  const years = [...new Set(cards.map(yearOf))].filter(Boolean).sort((a, b) => b - a);
+  const years = [...new Set(cards.map(yearOf))]
+    .filter(Boolean)
+    .sort((a, b) => b - a);
 
   const all = document.createElement("option");
   all.value = "all";
   all.dataset.i18n = "allYears";
 
-  select.replaceChildren(all, ...years.map((y) => {
-    const option = document.createElement("option");
-    option.textContent = y;
-    return option;
-  }));
+  select.replaceChildren(
+    all,
+    ...years.map((y) => {
+      const option = document.createElement("option");
+      option.textContent = y;
+      return option;
+    }),
+  );
   select.value = years.includes(Number(keep)) ? keep : "all";
 }
 
@@ -201,7 +285,8 @@ function applyFilters() {
   const sorted = [...cards];
   if (sort === "newest") sorted.sort((a, b) => yearOf(b) - yearOf(a));
   if (sort === "oldest") sorted.sort((a, b) => yearOf(a) - yearOf(b));
-  if (sort === "az") sorted.sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
+  if (sort === "az")
+    sorted.sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
 
   sorted.forEach((card) => {
     const genres = card.dataset.genres
@@ -218,7 +303,9 @@ function applyFilters() {
 
 function setGenre(genre) {
   activeGenre = genre;
-  tabs.forEach((tab) => tab.classList.toggle("selected", tab.dataset.i18n === genre));
+  tabs.forEach((tab) =>
+    tab.classList.toggle("selected", tab.dataset.i18n === genre),
+  );
   applyFilters();
 }
 
@@ -230,13 +317,15 @@ tabs.forEach((tab) => {
 });
 
 // Both "Filter" buttons open and close the filter bar
-document.querySelectorAll('.nav-actions a[data-i18n="filter"], .categories .filter').forEach((button) => {
-  button.addEventListener("click", (e) => {
-    e.preventDefault();
-    filterBar.hidden = !filterBar.hidden;
-    if (!filterBar.hidden) filterBar.scrollIntoView({ block: "center" });
+document
+  .querySelectorAll('.nav-actions a[data-i18n="filter"], .categories .filter')
+  .forEach((button) => {
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      filterBar.hidden = !filterBar.hidden;
+      if (!filterBar.hidden) filterBar.scrollIntoView({ block: "center" });
+    });
   });
-});
 
 $("yearFilter").addEventListener("change", applyFilters);
 $("sortFilter").addEventListener("change", applyFilters);
